@@ -1,0 +1,81 @@
+{
+  "extraction_date": "2025-10-27T13:32:30.766423",
+  "ocr_engine": "EasyOCR (English)",
+  "total_images": 14,
+  "successful": 14,
+  "no_text": 0,
+  "failed": 0,
+  "total_words": 2595,
+  "results": [
+    {
+      "file": "1_page_01.png",
+      "words": 106,
+      "status": "success"
+    },
+    {
+      "file": "1_page_02.png",
+      "words": 235,
+      "status": "success"
+    },
+    {
+      "file": "1_page_03.png",
+      "words": 243,
+      "status": "success"
+    },
+    {
+      "file": "1_page_04.png",
+      "words": 222,
+      "status": "success"
+    },
+    {
+      "file": "1_page_05.png",
+      "words": 252,
+      "status": "success"
+    },
+    {
+      "file": "1_page_06.png",
+      "words": 214,
+      "status": "success"
+    },
+    {
+      "file": "1_page_07.png",
+      "words": 220,
+      "status": "success"
+    },
+    {
+      "file": "1_page_08.png",
+      "words": 201,
+      "status": "success"
+    },
+    {
+      "file": "1_page_09.png",
+      "words": 48,
+      "status": "success"
+    },
+    {
+      "file": "2_page_01.png",
+      "words": 76,
+      "status": "success"
+    },
+    {
+      "file": "2_page_02.png",
+      "words": 141,
+      "status": "success"
+    },
+    {
+      "file": "2_page_03.png",
+      "words": 212,
+      "status": "success"
+    },
+    {
+      "file": "2_page_04.png",
+      "words": 221,
+      "status": "success"
+    },
+    {
+      "file": "2_page_05.png",
+      "words": 204,
+      "status": "success"
+    }
+  ]
+}

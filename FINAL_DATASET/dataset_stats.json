@@ -1,0 +1,12 @@
+{
+  "total_words": 20480,
+  "pdfs_processed": 13,
+  "therapy_sessions_words": 2665,
+  "educational_content_words": 17815,
+  "extraction_methods": [
+    "OCR (PDFs 1-2)",
+    "Direct Text Extraction (PDFs 3-13)"
+  ],
+  "language": "Ukrainian",
+  "domain": "Psychology/Psychotherapy"
+}

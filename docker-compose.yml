@@ -1,0 +1,110 @@
+networks:
+  rag-net:
+    driver: bridge
+
+services:
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - rag-net
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ./data/ollama:/root/.ollama
+      - ./models:/app/models:ro
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - rag-net
+    ports:
+      - "${QDRANT_PORT:-6333}:6333"
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - rag-net
+    depends_on:
+      - qdrant
+      - ollama
+    ports:
+      - "${OPENWEBUI_PORT:-3000}:8080"
+    environment:
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://ollama:11434}"
+      VECTOR_DB: qdrant
+      VECTOR_STORE: qdrant
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_URI: http://qdrant:6333
+      WEBUI_DATABASE_URL: sqlite:////app/backend/data/webui.db
+      OPENWEBUI_ALLOW_REGISTRATION: "${OPENWEBUI_ALLOW_REGISTRATION:-false}"
+      OPENWEBUI_INIT_USER_EMAIL: "${OPENWEBUI_INIT_USER_EMAIL:-admin@example.com}"
+      OPENWEBUI_INIT_USER_PASSWORD: "${OPENWEBUI_INIT_USER_PASSWORD:-bootstrap-only-change-immediately}"
+      OPENWEBUI_LOG_LEVEL: "${OPENWEBUI_LOG_LEVEL:-info}"
+    volumes:
+      - ./data/openwebui:/app/backend/data
+      - ./overrides/open-webui/middleware.py:/app/backend/open_webui/utils/middleware.py:ro
+
+  intake-api:
+    build:
+      context: ./intake-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - rag-net
+    depends_on:
+      - qdrant
+    ports:
+      - "${INTAKE_API_PORT:-8000}:8000"
+    environment:
+      INTAKE_DB_URL: "${INTAKE_DB_URL:-sqlite:////app/data/intake.db}"
+      INTAKE_LOG_LEVEL: "${INTAKE_LOG_LEVEL:-INFO}"
+    volumes:
+      - ./data:/app/data
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')\""
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  ukrainian-embedding-api:
+    build:
+      context: ./ukrainian-embedding-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - rag-net
+    depends_on:
+      - qdrant
+    ports:
+      - "${UKRAINIAN_EMBEDDING_PORT:-8001}:8001"
+    environment:
+      MODEL_PATH: "/app/models/ukrainian_psychology_lm"
+      QDRANT_URL: "http://qdrant:6333"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+    volumes:
+      - ./models:/app/models:ro
+      - ./FINAL_DATASET:/app/data:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

@@ -1,0 +1,5 @@
+models/ukrainian_psychology_lm/model.safetensors filter=lfs diff=lfs merge=lfs -text
+FINAL_DATASET/05_SYNTHETIC/synthetic_ukrainian_psychology.csv filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.joblib filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,65 @@
+{
+  "extraction_date": "2025-10-27T13:27:48.056222",
+  "total_images": 14,
+  "successful": 0,
+  "failed": 14,
+  "total_words": 0,
+  "results": [
+    {
+      "file": "1_page_01.png",
+      "status": "failed"
+    },
+    {
+      "file": "1_page_02.png",
+      "status": "failed"
+    },
+    {
+      "file": "1_page_03.png",
+      "status": "failed"
+    },
+    {
+      "file": "1_page_04.png",
+      "status": "failed"
+    },
+    {
+      "file": "1_page_05.png",
+      "status": "failed"
+    },
+    {
+      "file": "1_page_06.png",
+      "status": "failed"
+    },
+    {
+      "file": "1_page_07.png",
+      "status": "failed"
+    },
+    {
+      "file": "1_page_08.png",
+      "status": "failed"
+    },
+    {
+      "file": "1_page_09.png",
+      "status": "failed"
+    },
+    {
+      "file": "2_page_01.png",
+      "status": "failed"
+    },
+    {
+      "file": "2_page_02.png",
+      "status": "failed"
+    },
+    {
+      "file": "2_page_03.png",
+      "status": "failed"
+    },
+    {
+      "file": "2_page_04.png",
+      "status": "failed"
+    },
+    {
+      "file": "2_page_05.png",
+      "status": "failed"
+    }
+  ]
+}

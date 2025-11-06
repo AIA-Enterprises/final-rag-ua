@@ -1,0 +1,132 @@
+dataset:
+  name: suicide_risk_dataset_final
+  version: "2.0"
+  source: FINAL_DATASET/annotated_cases_training.csv
+  description: >
+    Annotated Ukrainian psychology corpus adapted for suicide/high-risk classification.
+    Rows combine therapy cases and educational materials with structured features and
+    labels recorded in `Not Suicide(0)/Suicide(1)`.
+  primary_key: null
+columns:
+  - name: Year
+    dtype: int64
+    allowed_range:
+      min: 1900
+      max: 2100
+    nullable: false
+  - name: Not Suicide(0)/Suicide(1)
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 1
+    nullable: false
+    role: label
+  - name: Age
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 120
+    nullable: true
+  - name: Gender
+    dtype: category
+    categories: [F, M, Other]
+    nullable: true
+  - name: Religon
+    dtype: category
+    categories: [Buddhist, Christian, Hindu, Islam, Other]
+    nullable: true
+  - name: Race
+    dtype: category
+    categories:
+      - Muslim
+      - Moor
+      - Tamil
+      - Sinhala
+      - Sinhalese
+      - Sinhalese 
+      - Other
+    nullable: true
+  - name: Nature Of Occupation
+    dtype: category
+    nullable: true
+  - name: Civil Status
+    dtype: category
+    categories: [Married, Unmarried, Widowed, Divorced, Separated, Unknown]
+    nullable: true
+  - name: Education Level
+    dtype: category
+    nullable: true
+  - name: Reason
+    dtype: category
+    nullable: true
+  - name: Lifetime Psychiatric Hospitalizations
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 20
+    nullable: true
+  - name: Past Suicide Attempts
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 20
+    nullable: true
+  - name: Any suicidal thoughts mentioned
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 1
+    nullable: true
+  - name: Self-Injurious Behaviour
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 1
+    nullable: true
+  - name: Psychiatric Disorders
+    dtype: category
+    nullable: true
+  - name: Past Illnesses
+    dtype: category
+    nullable: true
+  - name: Alcohol/ drug Consumption
+    dtype: category
+    categories: [None, Occasional, Frequent]
+    nullable: true
+  - name: Anger
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 1
+    nullable: true
+  - name: Sleep Problem
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 1
+    nullable: true
+  - name: Social Iscolation
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 1
+    nullable: true
+  - name: Sad/ Weary
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 1
+    nullable: true
+  - name: Humilated
+    dtype: int64
+    allowed_range:
+      min: 0
+      max: 1
+    nullable: true
+quality_checks:
+  - name: schema_validation
+    description: Ensure column names, types, and allowable ranges match expected schema.
+  - name: class_balance
+    description: Monitor class distribution for the target variable to detect drift.
+  - name: null_analysis
+    description: Track null percentages per column and enforce non-null constraints on required fields.

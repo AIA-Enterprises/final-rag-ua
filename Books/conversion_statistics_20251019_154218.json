@@ -1,0 +1,26 @@
+{
+  "total_files": 94,
+  "successful": 52,
+  "failed": 6,
+  "partial": 30,
+  "by_format": {
+    "EPUB": {
+      "total": 52,
+      "successful": 52,
+      "failed": 0,
+      "partial": 0
+    },
+    "FB2": {
+      "total": 6,
+      "successful": 0,
+      "failed": 0,
+      "partial": 6
+    },
+    "PDF": {
+      "total": 30,
+      "successful": 0,
+      "failed": 6,
+      "partial": 24
+    }
+  }
+}

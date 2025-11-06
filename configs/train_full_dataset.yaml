@@ -1,0 +1,46 @@
+paths:
+  dataset_path: FINAL_DATASET/annotated_cases.csv
+  column_transformer_path: models/suicide_classifier.joblib
+  preprocessing_stats_path: artifacts/preprocessing.json
+  artifacts_dir: artifacts
+  checkpoints_dir: artifacts/checkpoints
+  logs_dir: logs
+  models_dir: artifacts/models
+  torchscript_path: artifacts/models/suicide_risk_classifier.ts
+
+data:
+  preprocessing_mode: hybrid
+  val_split: 0.2
+  batch_size: 128
+  drop_columns:
+    - record_id
+    - source
+    - category
+    - word_count
+    - text_excerpt
+    - text
+    - split_needed
+    - status
+    - review_notes
+
+model:
+  hidden_dims: [256, 128, 64]
+  dropout: 0.3
+  use_batch_norm: true
+  activation: relu
+
+training:
+  device: cuda
+  epochs: 100
+  mixed_precision: true
+  gradient_clip_val: 1.0
+  optimizer:
+    lr: 0.001
+    weight_decay: 0.0001
+  scheduler:
+    enabled: true
+    step_size: 20
+    gamma: 0.5
+
+evaluation:
+  threshold: 0.5

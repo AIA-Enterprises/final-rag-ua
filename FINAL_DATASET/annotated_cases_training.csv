@@ -1,0 +1,14 @@
+Year,Age,Gender,Religon,Race,Nature Of Occupation,Civil Status,Education Level,Reason,Lifetime Psychiatric Hospitalizations,Past Suicide Attempts,Any suicidal thoughts mentioned,Self-Injurious Behaviour,Psychiatric Disorders,Past Illnesses,Alcohol/ drug Consumption,Anger,Sleep Problem,Social Iscolation,Sad/ Weary,Humilated,Not Suicide(0)/Suicide(1)
+2023,25,F,Other,Other,Unknown,Unmarried,Unknown,Clinical depression,0,1,1,0,Clinical depression; Bipolar disorder,None reported,No use,0,0,0,1,0,1
+2023,23,F,Other,Other,Unknown,Married,Unknown,Relationship conflict,0,0,0,0,,None reported,No use,1,0,0,1,0,0
+2023,,,Other,Other,Unknown,Unknown,Unknown,Educational content,0,0,0,0,,None reported,No use,0,0,0,0,0,0
+2022,25,F,Other,Other,Unknown,Married,Unknown,Abusive relationship; Eating disorder,0,0,0,0,Anorexia nervosa,None reported,No use,0,0,1,1,1,1
+2023,,,Other,Other,Unknown,Unknown,Unknown,Career counselling,0,0,0,0,,None reported,No use,0,0,0,0,0,0
+2023,21,F,Other,Other,Unknown,Unknown,Unknown,Depressive symptoms; Academic pressure,0,0,0,0,,None reported,No use,0,0,1,1,0,1
+2023,26,F,Other,Other,Unknown,Unknown,Unknown,Relationship trauma,0,0,0,0,,None reported,No use,0,0,0,1,0,1
+2023,37,F,Other,Other,Unknown,Widowed,Unknown,Bereavement and grief,0,0,0,0,,None reported,No use,0,1,0,1,0,1
+2019,,,Other,Other,Unknown,Unknown,Unknown,Consultation methodology,0,0,0,0,,None reported,No use,0,0,0,0,0,0
+2023,,,Other,Other,Unknown,Unknown,Unknown,Resource references,0,0,0,0,,None reported,No use,0,0,0,0,0,0
+2014,,,Other,Other,Unknown,Unknown,Unknown,Telephone counselling manual,0,0,0,0,,None reported,No use,0,0,0,0,0,0
+2023,28,M,Other,Other,Unknown,Unknown,Unknown,Emotional stress; Childhood abuse,0,0,0,0,,None reported,No use,0,0,0,1,1,1
+2023,,,Other,Other,Unknown,Unknown,Unknown,Perfectionism and anxiety,0,0,0,0,,None reported,No use,0,0,0,1,0,0

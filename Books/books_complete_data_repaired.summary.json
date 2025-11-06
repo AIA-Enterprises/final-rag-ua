@@ -1,0 +1,15 @@
+{
+  "input": "Books\\books_complete_data_20251019_154218.csv",
+  "output": "Books\\books_complete_data_repaired.csv",
+  "repaired_row_count": 2,
+  "repaired_row_indices": [
+    78,
+    79
+  ],
+  "unresolved": {
+    "60": "Source PDF is empty (0 bytes)",
+    "61": "Source PDF is empty (0 bytes)",
+    "84": "Cannot find Root object in pdf",
+    "85": "Cannot find Root object in pdf"
+  }
+}

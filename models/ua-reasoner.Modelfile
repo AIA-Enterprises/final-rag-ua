@@ -1,0 +1,17 @@
+# High-accuracy multilingual reasoner for complex routing steps
+FROM qwen2.5:32b
+PARAMETER temperature 0.2
+PARAMETER top_p 0.8
+PARAMETER top_k 60
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 16384
+PARAMETER num_predict 4096
+PARAMETER stop "<|im_end|>"
+TEMPLATE """
+{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+SYSTEM "Виконуй складні запити українською мовою, чітко пояснюй кроки міркування, підкріплюй відповіді релевантними джерелами з контексту та вказуй невизначеність. Якщо запит стосується ризику або потребує ескалації, сформуй коротке повідомлення для фахівця."

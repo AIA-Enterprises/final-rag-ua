@@ -1,0 +1,42 @@
+# Environment and secrets
+.env
+.env.*
+project.env
+secrets/
+api.txt
+token.txt
+cookies.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-win/
+.pytest_cache/
+
+# Data & runtime
+/data/
+logs/
+*.db
+backups/
+
+# Documentation (excluded from client delivery)
+docs/
+
+# Development & IDE
+.claude/
+artifacts/
+overrides/
+
+# Temporary files
+tmp_*.txt
+*.tmp
+
+# Internal files
+reports/
+knowledge/
+project-validation-summary.txt
+package-lock.json
+
+# PDFs (personal documents)
+*.pdf

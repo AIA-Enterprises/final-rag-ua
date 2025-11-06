@@ -1,0 +1,11 @@
+{
+  "generated_at": "2025-11-04T00:35:07.715779+00:00",
+  "source_dir": "C:\\Users\\Aaron\\Desktop\\Books\\books",
+  "total_files": 39,
+  "successful": 39,
+  "failed": 0,
+  "outputs": {
+    "complete_dataset": "C:\\Users\\Aaron\\Desktop\\Sai\\agentic-rag\\project-rag\\Books\\books_complete_data_20251104_003211.csv",
+    "errors": "C:\\Users\\Aaron\\Desktop\\Sai\\agentic-rag\\project-rag\\Books\\books_extraction_errors_20251104_003211.csv"
+  }
+}

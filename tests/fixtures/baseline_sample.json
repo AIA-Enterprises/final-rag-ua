@@ -1,0 +1,27 @@
+{
+  "input": {
+    "Year": 2018,
+    "Age": 30,
+    "Gender": "F",
+    "Religon": "Islam",
+    "Race": "Muslim",
+    "Nature Of Occupation": "Administrative Executive Managerial & related workers",
+    "Civil Status": "Unmarried",
+    "Education Level": "From Grade 1 to 7",
+    "Reason": "Asthma",
+    "Lifetime Psychiatric Hospitalizations": 0,
+    "Past Suicide Attempts": 0,
+    "Any suicidal thoughts mentioned": 0,
+    "Self-Injurious Behaviour": 0,
+    "Psychiatric Disorders": null,
+    "Past Illnesses": "Asthma",
+    "Alcohol/ drug Consumption": null,
+    "Anger": 0,
+    "Sleep Problem": 0,
+    "Social Iscolation": 0,
+    "Sad/ Weary": 0,
+    "Humilated": 0
+  },
+  "expected_probability": 0.0001337990463754523,
+  "model_artifact": "suicide_classifier.joblib"
+}

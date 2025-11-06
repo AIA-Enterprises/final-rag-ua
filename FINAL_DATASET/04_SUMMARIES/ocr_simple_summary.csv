@@ -1,0 +1,15 @@
+extraction_date,ocr_engine,total_images,successful,no_text,failed,total_words,file,words,status
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_01.png,106,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_02.png,235,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_03.png,243,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_04.png,222,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_05.png,252,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_06.png,214,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_07.png,220,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_08.png,201,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,1_page_09.png,48,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,2_page_01.png,76,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,2_page_02.png,141,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,2_page_03.png,212,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,2_page_04.png,221,success
+2025-10-27T13:32:30.766423,EasyOCR (English),14,14,0,0,2595,2_page_05.png,204,success

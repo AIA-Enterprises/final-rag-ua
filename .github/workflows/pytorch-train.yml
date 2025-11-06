@@ -1,0 +1,111 @@
+name: PyTorch Suicide Risk CI
+
+on:
+  push:
+    paths:
+      - "models/pytorch_suicide/**"
+      - "tests/**"
+      - "requirements-pytorch.txt"
+      - ".github/workflows/pytorch-train.yml"
+  pull_request:
+    paths:
+      - "models/pytorch_suicide/**"
+      - "tests/**"
+      - "requirements-pytorch.txt"
+
+jobs:
+  build-test-train:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-pytorch.txt
+
+      - name: Lint import resolution
+        run: python -m compileall models/pytorch_suicide
+
+      - name: Run unit tests
+        run: |
+          python -m pytest tests/test_data_pipeline.py tests/test_model_forward.py -q
+
+      - name: Run CLI regression test
+        env:
+          PYSUICIDE_TRAINING__EPOCHS: "3"
+          PYSUICIDE_TRAINING__DEVICE: "cpu"
+          PYSUICIDE_DATA__BATCH_SIZE: "128"
+          PYSUICIDE_DATA__NUM_WORKERS: "0"
+        run: python -m pytest tests/test_cli_inference.py -q
+
+      - name: Export TorchScript artifact
+        run: python scripts/convert_to_torchscript.py
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytorch-suicide-artifacts
+          path: |
+            artifacts/checkpoints/best.pt
+            artifacts/models/suicide_risk_classifier.pt
+            artifacts/models/suicide_risk_classifier.ts
+            logs/pytorch_training.log
+            logs/metrics_pytorch.json
+
+  windows-directml:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-pytorch.txt
+
+      - name: Verify DirectML availability
+        run: |
+          python -c "import torch_directml as dml, torch; dev = dml.device(); print('directml available:', dml.is_available()); name = dml.device_name(dev.index if dev.index is not None else 0).rstrip('\\x00'); print('device name:', name); print('tensor device:', torch.ones(1, device=dev).device)"
+
+      - name: Run unit tests (DirectML device)
+        env:
+          PYSUICIDE_TRAINING__DEVICE: dml
+        run: |
+          python -m pytest tests/test_data_pipeline.py tests/test_model_forward.py -q
+
+      - name: Smoke train on DirectML backend
+        env:
+          PYSUICIDE_TRAINING__EPOCHS: "1"
+          PYSUICIDE_TRAINING__DEVICE: dml
+          PYSUICIDE_DATA__BATCH_SIZE: "64"
+          PYSUICIDE_DATA__NUM_WORKERS: "0"
+        run: |
+          python -m models.pytorch_suicide.cli train
+
+      - name: CLI regression on DirectML
+        env:
+          PYSUICIDE_TRAINING__DEVICE: dml
+        run: |
+          python -m pytest tests/test_cli_inference.py -q
+
+      - name: Upload DirectML artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytorch-directml-logs
+          path: |
+            logs/pytorch_training.log
+            logs/metrics_pytorch.json
+          if-no-files-found: ignore

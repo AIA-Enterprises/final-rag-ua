@@ -1,0 +1,24 @@
+paths:
+  dataset_path: FINAL_DATASET/annotated_cases_training.csv
+  column_transformer_path: models/suicide_classifier.joblib
+  preprocessing_stats_path: artifacts/preprocessing.json
+  artifacts_dir: artifacts
+  checkpoints_dir: artifacts/checkpoints
+  logs_dir: logs
+  models_dir: artifacts/models
+  torchscript_path: artifacts/models/suicide_risk_classifier.ts
+
+data:
+  preprocessing_mode: hybrid
+  val_split: 0.2
+
+training:
+  device: cuda
+  epochs: 50
+  optimizer:
+    lr: 0.001
+  scheduler:
+    enabled: false
+
+evaluation:
+  threshold: 0.5

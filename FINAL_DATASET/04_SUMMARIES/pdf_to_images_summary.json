@@ -1,0 +1,38 @@
+{
+  "conversion_results": [
+    {
+      "pdf": "1.pdf",
+      "pages": 9,
+      "images": [
+        "pdf_images\\1_page_01.png",
+        "pdf_images\\1_page_02.png",
+        "pdf_images\\1_page_03.png",
+        "pdf_images\\1_page_04.png",
+        "pdf_images\\1_page_05.png",
+        "pdf_images\\1_page_06.png",
+        "pdf_images\\1_page_07.png",
+        "pdf_images\\1_page_08.png",
+        "pdf_images\\1_page_09.png"
+      ],
+      "status": "success"
+    },
+    {
+      "pdf": "2.pdf",
+      "pages": 5,
+      "images": [
+        "pdf_images\\2_page_01.png",
+        "pdf_images\\2_page_02.png",
+        "pdf_images\\2_page_03.png",
+        "pdf_images\\2_page_04.png",
+        "pdf_images\\2_page_05.png"
+      ],
+      "status": "success"
+    }
+  ],
+  "output_directory": "pdf_images",
+  "next_steps": [
+    "Review images in pdf_images/ folder",
+    "Install Tesseract OCR for text extraction",
+    "Or manually transcribe important content"
+  ]
+}
